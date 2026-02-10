@@ -1,0 +1,82 @@
+<body
+  class="m-0 font-sans text-base antialiased font-normal dark:bg-slate-900 leading-default bg-gray-50 text-slate-500">
+  <div class="absolute w-full bg-blue-500 dark:hidden min-h-75"></div>
+  <main class="relative h-full max-h-screen transition-all duration-200 ease-in-out xl:ml-68 rounded-xl">
+    <!-- Navbar -->
+    <nav
+      class="relative flex flex-wrap items-center justify-between px-0 py-2 mx-6 transition-all ease-in shadow-none duration-250 rounded-2xl lg:flex-nowrap lg:justify-start"
+      navbar-main navbar-scroll="false">
+      <div class="flex items-center justify-between w-full px-4 py-1 mx-auto flex-wrap-inherit">
+
+        <div class="flex items-center mt-2 grow sm:mt-0 sm:mr-6 md:mr-0 lg:flex lg:basis-auto">
+          <div class="flex items-center md:ml-auto md:pr-4">
+
+          </div>
+          <ul class="flex flex-row justify-end pl-0 mb-0 list-none md-max:w-full">
+            <li class="flex items-center px-4">
+              <a [matMenuTriggerFor]="menu" class="p-0 text-sm text-white transition-all ease-nav-brand cursor-pointer">
+                <i class="cursor-pointer fa fa-cog"></i>
+              </a>
+              <mat-menu #menu="matMenu" xPosition="before">
+                <button mat-menu-item routerLink="/employee/profile">
+                  <mat-icon>account_circle</mat-icon>
+                  <span>Profil</span>
+                </button>
+                <button mat-menu-item [routerLink]="['/employee/ModifierMotdePasse', user.id]">
+                  <mat-icon>lock</mat-icon>
+                  <span>Mot de passe</span>
+                </button>
+                <button mat-menu-item (click)="logout()">
+                  <mat-icon>logout</mat-icon>
+                  <span>Déconnexion</span>
+                </button>
+              </mat-menu>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Formulaire changement mot de passe -->
+    <div class="container mt-5 mb-5">
+      <div class="text-center">
+        <h4 class="mt-5 font-bold">Changer Mot de Passe</h4>
+      </div>
+
+      <form (ngSubmit)="updatePassword()" enctype="multipart/form-data" #ModifierPassword="ngForm" class="p-4">
+        <div class="mb-3 relative">
+          <label for="currentPassword">Ancien mot de passe</label>
+          <input id="currentPassword" name="currentPassword" [type]="showCurrentPassword ? 'text' : 'password'"
+            class="form-control pr-10" [(ngModel)]="currentPassword" required />
+          <button type="button" (click)="showCurrentPassword = !showCurrentPassword">
+            <i class="fa" [ngClass]="showCurrentPassword ? 'fa-eye-slash' : 'fa-eye'"
+              style="position: absolute; right: 10px; top: 40px; cursor: pointer;"></i>
+          </button>
+        </div>
+
+        <div class="mb-3 relative">
+          <label for="newPassword">Nouveau mot de passe</label>
+          <input id="newPassword" name="newPassword" [type]="showNewPassword ? 'text' : 'password'"
+            class="form-control pr-10" [(ngModel)]="newPassword" required />
+          <button type="button" (click)="showNewPassword = !showNewPassword">
+            <i class="fa" [ngClass]="showNewPassword ? 'fa-eye-slash' : 'fa-eye'"
+              style="position: absolute; right: 10px; top: 40px; cursor: pointer;"></i>
+          </button>
+        </div>
+        <div class="mb-3 relative">
+          <label for="confirmPassword">Confirmer le mot de passe</label>
+          <input id="confirmPassword" name="confirmPassword" [type]="showConfirmPassword ? 'text' : 'password'"
+            class="form-control pr-10" [(ngModel)]="confirmPassword" required />
+          <button type="button" (click)="showConfirmPassword = !showConfirmPassword">
+            <i class="fa" [ngClass]="showConfirmPassword ? 'fa-eye-slash' : 'fa-eye'"
+              style="position: absolute; right: 10px; top: 40px; cursor: pointer;"></i>
+          </button>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" mat-raised-button color="primary">Changer</button>
+          <button type="button" class="ml-4" mat-raised-button color="accent" (click)="close()">Annuler</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>

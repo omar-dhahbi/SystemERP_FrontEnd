@@ -1,0 +1,79 @@
+<aside
+  class="fixed inset-y-0 flex-wrap items-center justify-between block w-full p-0 my-4 overflow-y-auto antialiased transition-transform duration-200 -translate-x-full bg-white border-0 shadow-xl dark:shadow-none dark:bg-slate-850 max-w-64 ease-nav-brand z-990 xl:ml-6 rounded-2xl xl:left-0 xl:translate-x-0"
+  aria-expanded="false">
+  <div class="h-19">
+    <a class="block px-8 py-6 m-0 text-sm whitespace-nowrap dark:text-white text-slate-700" routerLink="/admin/profile"
+      target="_blank">
+      <img [src]="'http://127.0.0.1:8000'+user.photo"
+        class="inline rounded-full h-10 w-10 object-cover transition-all duration-200 ease-nav-brand"
+        alt="user_photo" />
+
+      <span class="ml-1 font-semibold transition-all duration-200 ease-nav-brand">&nbsp;{{ user.nom }} {{ user.prenom
+        }}</span>
+    </a>
+  </div>
+  <hr
+    class="h-px mt-0 bg-transparent bg-gradient-to-r from-transparent via-black/40 to-transparent dark:bg-gradient-to-r dark:from-transparent dark:via-white dark:to-transparent" />
+
+  <div class="items-center block w-auto max-h-screen overflow-auto h-sidenav grow basis-full">
+    <ul class="flex flex-col pl-0 mb-0">
+
+      <!-- Dashboard -->
+      <li class="mt-0.5 w-full">
+        <a routerLink="/admin" routerLinkActive="bg-blue-500/13 font-semibold text-slate-700"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="py-2.7 dark:text-white dark:opacity-80 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap rounded-lg px-4 transition-colors">
+          <div class="mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-center stroke-0 text-center xl:p-2.5">
+            <i class="relative top-0 text-sm leading-normal text-blue-500 ni ni-tv-2"></i>
+          </div>
+          <span class="ml-1 duration-300 opacity-100 pointer-events-none ease">Dashboard</span>
+        </a>
+      </li>
+
+      <!-- Fichier -->
+      <li class="mt-0.5 w-full">
+        <a routerLink="/admin/Fichier" routerLinkActive="bg-blue-500/13 font-semibold text-slate-700"
+          class="dark:text-white dark:opacity-80 py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap px-4 transition-colors">
+          <div class="mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-center stroke-0 text-center xl:p-2.5">
+            <i class="relative top-0 text-sm leading-normal text-orange-500 ni ni-collection"></i>
+          </div>
+          <span class="ml-1 duration-300 opacity-100 pointer-events-none ease">Ensembles de données</span>
+        </a>
+      </li>
+
+      <!-- Employee -->
+      <li class="mt-0.5 w-full">
+        <a routerLink="/admin/AjouteEmployee" routerLinkActive="bg-blue-500/13 font-semibold text-slate-700"
+          class="dark:text-white dark:opacity-80 py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap px-4 transition-colors">
+          <div class="mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-center stroke-0 text-center xl:p-2.5">
+            <i class="relative top-0 text-sm leading-normal text-cyan-500 ni ni-single-02"></i>
+          </div>
+          <span class="ml-1 duration-300 opacity-100 pointer-events-none ease">Employee</span>
+        </a>
+      </li>
+
+      <!-- Jour Ferier -->
+      <li class="mt-0.5 w-full">
+        <a routerLink="/admin/Calender" routerLinkActive="bg-blue-500/13 font-semibold text-slate-700"
+          class="dark:text-white dark:opacity-80 py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap px-4 transition-colors">
+          <div class="mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-center stroke-0 text-center xl:p-2.5">
+            <i class="relative top-0 text-sm leading-normal text-orange-500 ni ni-calendar-grid-58"></i>
+          </div>
+          <span class="ml-1 duration-300 opacity-100 pointer-events-none ease">Jour Ferier</span>
+        </a>
+      </li>
+
+      <!-- Conges -->
+      <li class="mt-0.5 w-full">
+        <a routerLink="/admin/Conges" routerLinkActive="bg-blue-500/13 font-semibold text-slate-700"
+          class="dark:text-white dark:opacity-80 py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap px-4 transition-colors">
+          <div
+            class="mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-center fill-current stroke-0 text-center xl:p-2.5">
+            <i class="relative top-0 text-sm leading-normal text-emerald-500 ni ni-credit-card"></i>
+          </div>
+          <span class="ml-1 duration-300 opacity-100 pointer-events-none ease">Conges</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</aside>

@@ -1,0 +1,140 @@
+<body
+  class="m-0 font-sans text-base antialiased font-normal dark:bg-slate-900 leading-default bg-gray-50 text-slate-500">
+  <div class="absolute w-full bg-blue-500 dark:hidden min-h-75"></div>
+
+  <main class="relative h-full max-h-screen transition-all duration-200 ease-in-out xl:ml-68 rounded-xl">
+    <!-- Navbar -->
+    <nav
+      class="relative flex flex-wrap items-center justify-between px-0 py-2 mx-6 transition-all ease-in shadow-none duration-250 rounded-2xl lg:flex-nowrap lg:justify-start"
+      navbar-main navbar-scroll="false">
+      <div class="flex items-center justify-between w-full px-4 py-1 mx-auto flex-wrap-inherit">
+
+        <div class="flex items-center mt-2 grow sm:mt-0 sm:mr-6 md:mr-0 lg:flex lg:basis-auto">
+          <div class="flex items-center md:ml-auto md:pr-4">
+
+          </div>
+          <ul class="flex flex-row justify-end pl-0 mb-0 list-none md-max:w-full">
+
+
+
+            <li class="flex items-center px-4">
+              <!-- Bouton icône qui déclenche le menu -->
+              <a [matMenuTriggerFor]="menu" class="p-0 text-sm text-white transition-all ease-nav-brand cursor-pointer">
+                <i class="cursor-pointer fa fa-cog"></i>
+              </a>
+
+              <!-- Menu déroulant Angular Material -->
+              <mat-menu #menu="matMenu" xPosition="before">
+                <button mat-menu-item routerLink="/admin/profile">
+                  <mat-icon>account_circle</mat-icon>
+                  <span>Profil</span>
+                </button>
+
+                <button mat-menu-item>
+                  <mat-icon>lock</mat-icon>
+                  <span>Mot de passe</span>
+                </button>
+
+                <button mat-menu-item (click)="logout()">
+                  <mat-icon>logout</mat-icon>
+                  <span>Déconnexion</span>
+                </button>
+              </mat-menu>
+            </li>
+
+            <!-- notifications -->
+
+
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="container mt-5 mb-5">
+
+
+
+      <!-- Titre -->
+      <div class="flex items-center justify-between text-xl font-bold text-slate-700 dark:text-white my-4"
+        mat-subheader>
+        <span>LISTE DES datasets</span>
+        <button class="flex items-center bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600"
+          (click)="ajouterDataset()">
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
+
+
+      <div
+        class="relative flex flex-col min-w-0 mb-6 break-words bg-white border-0 shadow-xl dark:bg-slate-850 dark:shadow-dark-xl rounded-2xl bg-clip-border">
+        <div class="p-6 pb-0 mb-0 border-b-0 border-b-solid rounded-t-2xl border-b-transparent">
+          <h6 class="dark:text-white">Tableau des dataset</h6>
+
+        </div>
+        <div class="flex-auto px-0 pt-0 pb-2">
+          <div class="p-0 overflow-x-auto">
+            <ng-container *ngIf="Array.length > 0; else nofichier">
+              <table class="items-center w-full mb-0 align-top border-collapse dark:border-white/40 text-slate-500">
+                <thead>
+                  <tr>
+                    <th class="px-6 py-3 text-left text-xs font-bold uppercase text-slate-400 dark:text-white">#</th>
+                    <th class="px-6 py-3 text-left text-xs font-bold uppercase text-slate-400 dark:text-white">
+                      fichier non netoyer
+                    </th>
+                    <th class="px-6 py-3 text-left text-xs font-bold uppercase text-slate-400 dark:text-white">
+                      fichier netoyer
+                    </th>
+                    <th class="px-6 py-3 text-center text-xs font-bold uppercase text-slate-400 dark:text-white">
+                      Action
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let data of Array; let i = index" class="hover:bg-gray-100 dark:hover:bg-slate-700">
+                    <td class="px-6 py-3 text-sm">{{ data.id }}</td>
+                    <td class="px-6 py-3 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div class="flex flex-col justify-center">
+                          <button (click)="ouvriroldfichier(data.OldFihcier)" class="button">
+                            <span style="font-weight: bold">Voir fichier non nettoyer</span>
+                          </button>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-6 py-3 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div class="flex flex-col justify-center">
+                          <button (click)="ouvrirnewfichier(data.newFichier)" class="button">
+                            <span style="font-weight: bold">Voir fichier netoyer</span>
+                          </button>
+                        </div>
+                      </div>
+                    </td>
+                    <td
+                      class="p-2 text-center align-middle bg-transparent border-b dark:border-white/40 whitespace-nowrap">
+                      <a href="javascript:;" class="text-red-500 hover:text-red-700 cursor-pointer"
+                        (click)="deletedata(data.id, i)">
+                        <mat-icon>delete</mat-icon>
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+            </ng-container>
+
+            <ng-template #nofichier>
+              <div class="p-6 text-center text-slate-500 dark:text-white italic text-sm">
+                Aucun datasets.
+              </div>
+            </ng-template>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+
+  </main>
+</body>

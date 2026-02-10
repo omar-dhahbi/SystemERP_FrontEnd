@@ -1,0 +1,155 @@
+<body
+  class="m-0 font-sans text-base antialiased font-normal dark:bg-slate-900 leading-default bg-gray-50 text-slate-500">
+  <div class="absolute w-full bg-blue-500 dark:hidden min-h-75"></div>
+
+  <main class="relative h-full max-h-screen transition-all duration-200 ease-in-out xl:ml-68 rounded-xl">
+    <!-- Navbar -->
+    <nav
+      class="relative flex flex-wrap items-center justify-between px-0 py-2 mx-6 transition-all ease-in shadow-none duration-250 rounded-2xl lg:flex-nowrap lg:justify-start"
+      navbar-main navbar-scroll="false">
+      <div class="flex items-center justify-between w-full px-4 py-1 mx-auto flex-wrap-inherit">
+        <div class="flex items-center mt-2 grow sm:mt-0 sm:mr-6 md:mr-0 lg:flex lg:basis-auto">
+          <div class="flex items-center md:ml-auto md:pr-4"></div>
+          <ul class="flex flex-row justify-end pl-0 mb-0 list-none md-max:w-full">
+            <li class="flex items-center pl-4 xl:hidden">
+              <a href="javascript:;" class="block p-0 text-sm text-white transition-all ease-nav-brand" sidenav-trigger>
+                <div class="w-4.5 overflow-hidden">
+                  <i class="ease mb-0.75 relative block h-0.5 rounded-sm bg-white transition-all"></i>
+                  <i class="ease mb-0.75 relative block h-0.5 rounded-sm bg-white transition-all"></i>
+                  <i class="ease relative block h-0.5 rounded-sm bg-white transition-all"></i>
+                </div>
+              </a>
+            </li>
+            <li class="flex items-center px-4">
+              <a [matMenuTriggerFor]="menu" class="p-0 text-sm text-white transition-all ease-nav-brand cursor-pointer">
+                <i class="cursor-pointer fa fa-cog"></i>
+              </a>
+
+              <mat-menu #menu="matMenu" xPosition="before">
+                <button mat-menu-item routerLink="/admin/profile">
+                  <mat-icon>account_circle</mat-icon>
+                  <span>Profil</span>
+                </button>
+
+                <button mat-menu-item [routerLink]="['/admin/ModifierMotdePasse', user.id]">
+                  <mat-icon>lock</mat-icon>
+                  <span>Mot de passe</span>
+                </button>
+
+                <button mat-menu-item (click)="logout()">
+                  <mat-icon>logout</mat-icon>
+                  <span>Déconnexion</span>
+                </button>
+              </mat-menu>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- end Navbar -->
+
+    <!-- cards -->
+
+    <div class="w-full px-6 py-6 mx-auto">
+      <div class="flex flex-wrap justify-center -mx-3" style="margin-top:-40px; gap:1rem;">
+        <!-- card1 : Employees -->
+        <div class="w-full max-w-full px-3 mb-6 sm:w-1/2 sm:flex-none xl:mb-0 xl:w-1/4">
+          <div
+            class="relative flex flex-col min-w-0 break-words bg-white shadow-xl dark:bg-slate-850 dark:shadow-dark-xl rounded-2xl bg-clip-border">
+            <div class="flex-auto p-4">
+              <div class="flex flex-row -mx-3">
+                <div class="flex-none w-2/3 max-w-full px-3">
+                  <div>
+                    <p
+                      class="mb-0 font-sans text-sm font-semibold leading-normal uppercase dark:text-white dark:opacity-60">
+                      Employees
+                    </p>
+                    <h5 class="mb-2 font-bold dark:text-white" style="text-align: center;">{{ statEmployees }}</h5>
+                  </div>
+                </div>
+                <div class="px-3 text-right basis-1/3">
+                  <div
+                    class="inline-block w-12 h-12 text-center rounded-circle bg-gradient-to-tl from-blue-500 to-violet-500">
+                    <i class="ni leading-none ni-single-02 text-lg relative top-3.5 text-white"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- card2 : Horloge -->
+        <div class="w-full max-w-full px-3 mb-6 sm:w-1/2 sm:flex-none xl:mb-0 xl:w-1/4">
+          <div
+            class="relative flex flex-col min-w-0 break-words bg-white shadow-xl dark:bg-slate-850 dark:shadow-dark-xl rounded-2xl bg-clip-border">
+            <div class="flex-auto p-4 text-center">
+              <p class="mb-2 font-sans text-sm font-semibold leading-normal uppercase dark:text-white dark:opacity-60">
+                Horloge
+              </p>
+              <h5 class="mb-2 font-bold dark:text-white text-2xl">{{ time }}</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Liste des employés -->
+    <div class="w-full px-6 py-6 mx-auto">
+      <div class="flex flex-wrap -mx-3">
+        <div class="flex-none w-full max-w-full px-3">
+          <div
+            class="relative flex flex-col min-w-0 mb-6 break-words bg-white border-0 shadow-xl dark:bg-slate-850 dark:shadow-dark-xl rounded-2xl">
+            <div class="p-6 pb-0 mb-0 border-b border-b-transparent rounded-t-2xl">
+              <h6 class="dark:text-white">Liste des Employés</h6>
+            </div>
+            <div class="flex-auto px-0 pt-0 pb-2">
+              <div class="p-0 overflow-x-auto">
+                <table class="items-center w-full mb-0 align-top border-collapse text-slate-500 dark:border-white/40">
+                  <thead>
+                    <tr style="text-align: center;">
+                      <th
+                        class="px-6 py-3 font-bold text-left uppercase text-xxs tracking-none text-slate-400 opacity-70 dark:text-white">
+                        Employé</th>
+                      <th
+                        class="px-6 py-3 font-bold text-center uppercase text-xxs tracking-none text-slate-400 opacity-70 dark:text-white">
+                        Grade</th>
+                      <th
+                        class="px-6 py-3 font-bold text-center uppercase text-xxs tracking-none text-slate-400 opacity-70 dark:text-white">
+                        Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let user of Array" style="text-align: center;">
+                      <td
+                        class="p-2 align-middle bg-transparent border-b dark:border-white/40 whitespace-nowrap text-left">
+                        <div class="flex px-2 py-1 items-center">
+                          <img [src]="'http://127.0.0.1:8000' + user.photo"
+                            class="inline-flex items-center justify-center mr-4 h-9 w-9 rounded-xl" alt="user1" />
+                          <div class="flex flex-col justify-center">
+                            <h6 class="mb-0 text-sm leading-normal dark:text-white">{{ user.nom }} {{ user.prenom }}
+                            </h6>
+                            <p class="mb-0 text-xs text-slate-400 dark:text-white dark:opacity-80">{{ user.email }}</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td
+                        class="p-2 text-sm text-center align-middle bg-transparent border-b dark:border-white/40 whitespace-nowrap">
+                        {{ user.grade }}</td>
+                      <td
+                        class="p-2 text-center align-middle bg-transparent border-b dark:border-white/40 whitespace-nowrap">
+                        <a href="javascript:;" class="text-slate-400 dark:text-white dark:opacity-80"
+                          (click)="detail(user.id)">
+                          <mat-icon>visibility</mat-icon>
+                        </a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>

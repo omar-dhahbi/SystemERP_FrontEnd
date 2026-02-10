@@ -1,0 +1,14 @@
+.session-buttons {
+  width: 350px;
+  margin-left: 500px;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 270px;
+}
+
+.session-buttons button.mat-fab {
+  width: 100px !important;
+  height: 90px !important;
+  font-size: 28px !important;
+}

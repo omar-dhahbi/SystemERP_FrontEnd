@@ -1,0 +1,128 @@
+<body
+  class="m-0 font-sans antialiased font-normal dark:bg-slate-900 text-base leading-default bg-gray-50 text-slate-500">
+
+  <!-- Background image header -->
+  <div
+    class="absolute bg-y-50 w-full top-0 bg-[url('https://raw.githubusercontent.com/creativetimofficial/public-assets/master/argon-dashboard-pro/assets/img/profile-layout-header.jpg')] min-h-75">
+    <span class="absolute top-0 left-0 w-full h-full bg-blue-500 opacity-60"></span>
+  </div>
+
+  <!-- Main content -->
+  <div class="relative h-full max-h-screen transition-all duration-200 ease-in-out xl:ml-68">
+
+    <!-- Navbar -->
+    <nav
+      class="absolute z-20 flex flex-wrap items-center justify-between w-full px-6 py-2 -mt-56 text-white shadow-none lg:justify-start">
+      <div class="flex items-center justify-between w-full px-6 py-1 mx-auto">
+        <div class="flex items-center mt-2 grow sm:mt-0 sm:mr-6 md:mr-0 lg:flex lg:basis-auto">
+          <div class="flex items-center md:ml-auto md:pr-4">
+            <div class="relative flex flex-wrap items-stretch w-full transition-all rounded-lg ease"></div>
+          </div>
+          <!-- Nav items -->
+          <ul class="flex flex-row justify-end pl-0 mb-0 list-none">
+            <!-- Burger menu -->
+            <li class="flex items-center pl-4 xl:hidden">
+              <a href="javascript:;" class="block p-0 text-white transition-all text-sm" sidenav-trigger>
+                <div class="w-4.5 overflow-hidden">
+                  <i class="block h-0.5 mb-0.75 rounded-sm bg-white"></i>
+                  <i class="block h-0.5 mb-0.75 rounded-sm bg-white"></i>
+                  <i class="block h-0.5 rounded-sm bg-white"></i>
+                </div>
+              </a>
+            </li>
+            <!-- Settings -->
+            <li class="flex items-center px-4">
+              <!-- Bouton icône qui déclenche le menu -->
+              <a [matMenuTriggerFor]="menu" class="p-0 text-sm text-white transition-all ease-nav-brand cursor-pointer">
+                <i class="cursor-pointer fa fa-cog"></i>
+              </a>
+
+              <!-- Menu déroulant Angular Material -->
+              <mat-menu #menu="matMenu" xPosition="before">
+                <button mat-menu-item routerLink="/admin/profile">
+                  <mat-icon>account_circle</mat-icon>
+                  <span>Profil</span>
+                </button>
+
+                <button mat-menu-item [routerLink]="['/admin/ModifierMotdePasse', user.id]">
+                  <mat-icon>lock</mat-icon>
+                  <span>Mot de passe</span>
+                </button>
+
+                <button mat-menu-item (click)="logout()">
+                  <mat-icon>logout</mat-icon>
+                  <span>Déconnexion</span>
+                </button>
+              </mat-menu>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Profile Card -->
+    <div class="relative w-full mx-auto mt-60">
+      <div class="relative flex flex-col p-4 mx-6 bg-white dark:bg-slate-850 shadow-3xl rounded-2xl">
+        <div class="flex flex-wrap -mx-3">
+          <div class="w-auto px-3">
+            <div class="h-19 w-19">
+              <img [src]="'http://127.0.0.1:8000'+user.photo" alt="profile_image"
+                class="w-full shadow-2xl rounded-xl" />
+            </div>
+          </div>
+          <div class="w-auto px-3 my-auto">
+            <h5 class="mb-1 dark:text-white">{{ user.nom }} {{ user.prenom }}</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Info Form -->
+    <div class="w-full p-6 mx-auto">
+      <div class="flex flex-wrap -mx-3">
+        <div class="w-full md:w-8/12 px-3">
+          <div class="bg-white dark:bg-slate-850 shadow-xl rounded-2xl p-6">
+            <p class="uppercase text-sm dark:text-white dark:opacity-60">User Information</p>
+
+            <div class="flex flex-wrap -mx-3">
+              <div class="w-full md:w-6/12 px-3 mb-4">
+                <label class="block mb-2 text-xs font-bold text-slate-700 dark:text-white/80">nom d'utilisateur</label>
+                <input type="text" value="{{ user.nom }} {{ user.prenom }}" disabled
+                  class="w-full px-3 py-2 text-sm text-gray-700 bg-white border border-gray-300 rounded-lg dark:bg-slate-850 dark:text-white focus:outline-none focus:border-blue-500" />
+              </div>
+
+              <div class="w-full md:w-6/12 px-3 mb-4">
+                <label class="block mb-2 text-xs font-bold text-slate-700 dark:text-white/80">Email address</label>
+                <input type="email" value="{{ user.email }}" disabled
+                  class="w-full px-3 py-2 text-sm text-gray-700 bg-white border border-gray-300 rounded-lg dark:bg-slate-850 dark:text-white focus:outline-none focus:border-blue-500" />
+              </div>
+
+              <div class="w-full md:w-6/12 px-3 mb-4">
+                <label class="block mb-2 text-xs font-bold text-slate-700 dark:text-white/80">Nom</label>
+                <input type="text" value="{{ user.nom }}" disabled
+                  class="w-full px-3 py-2 text-sm text-gray-700 bg-white border border-gray-300 rounded-lg dark:bg-slate-850 dark:text-white focus:outline-none focus:border-blue-500" />
+              </div>
+
+              <div class="w-full md:w-6/12 px-3 mb-4">
+                <label class="block mb-2 text-xs font-bold text-slate-700 dark:text-white/80">Prenom</label>
+                <input type="text" value="{{ user.prenom }}" disabled
+                  class="w-full px-3 py-2 text-sm text-gray-700 bg-white border border-gray-300 rounded-lg dark:bg-slate-850 dark:text-white focus:outline-none focus:border-blue-500" />
+              </div>
+
+
+              <div class="mt-4">
+                <button style="margin-left: 316px;" routerLink="/admin/ModifierProfil/{{ user.id }}"
+                  class="bg-blue-500 hover:bg-blue-600 text-white text-xs font-semibold py-2 px-4 rounded-lg shadow-md transition duration-150 ease-in-out">
+                  Modifier
+                </button>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</body>

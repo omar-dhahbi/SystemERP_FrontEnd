@@ -1,0 +1,70 @@
+<body
+  class="m-0 font-sans text-base antialiased font-normal dark:bg-slate-900 leading-default bg-gray-50 text-slate-500">
+
+  <!-- Background container that scrolls with content -->
+  <div class="w-full bg-blue-500 dark:hidden min-h-75"></div>
+  <main class="relative h-full transition-all duration-200 ease-in-out xl:ml-68 rounded-xl">
+    <!-- Navbar -->
+    <nav
+      class="relative flex flex-wrap items-center justify-between px-0 py-2 mx-6 transition-all ease-in shadow-none duration-250 rounded-2xl lg:flex-nowrap lg:justify-start"
+      navbar-main navbar-scroll="false">
+      <div class="flex items-center justify-between w-full px-4 py-1 mx-auto flex-wrap-inherit">
+
+        <div class="flex items-center mt-2 grow sm:mt-0 sm:mr-6 md:mr-0 lg:flex lg:basis-auto">
+          <div class="flex items-center md:ml-auto md:pr-4"></div>
+          <ul class="flex flex-row justify-end pl-0 mb-0 list-none md-max:w-full">
+
+            <li class="flex items-center pl-4 xl:hidden">
+              <a href="javascript:;" class="block p-0 text-sm text-white transition-all ease-nav-brand" sidenav-trigger>
+                <div class="w-4.5 overflow-hidden">
+                  <i class="ease mb-0.75 relative block h-0.5 rounded-sm bg-white transition-all"></i>
+                  <i class="ease mb-0.75 relative block h-0.5 rounded-sm bg-white transition-all"></i>
+                  <i class="ease relative block h-0.5 rounded-sm bg-white transition-all"></i>
+                </div>
+              </a>
+            </li>
+            <li class="flex items-center px-4">
+              <!-- Bouton icône qui déclenche le menu -->
+              <a [matMenuTriggerFor]="menu" class="p-0 text-sm text-white transition-all ease-nav-brand cursor-pointer">
+                <i class="cursor-pointer fa fa-cog"></i>
+              </a>
+              <!-- Menu déroulant Angular Material -->
+              <mat-menu #menu="matMenu" xPosition="before">
+                <button mat-menu-item routerLink="/admin/profile">
+                  <mat-icon>account_circle</mat-icon>
+                  <span>Profil</span>
+                </button>
+
+                <button mat-menu-item [routerLink]="['/admin/ModifierMotdePasse', user.id]">
+                  <mat-icon>lock</mat-icon>
+                  <span>Mot de passe</span>
+                </button>
+
+                <button mat-menu-item (click)="logout()">
+                  <mat-icon>logout</mat-icon>
+                  <span>Déconnexion</span>
+                </button>
+              </mat-menu>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Country selection -->
+    <div style="width: 250px; margin-left: 500px; display: flex; justify-content: center; gap: 40px;">
+      <div *ngFor="let country of countries" (click)="selectCountry(country)" class="mr-4 last:mr-0">
+        <img [src]="country.img" [alt]="country.name" width="100"
+          [style.opacity]="selectedCountry?.name === country.name ? '1' : '0.5'"
+          [class.border-4]="selectedCountry?.name === country.name"
+          class="rounded-full transition-opacity duration-300 cursor-pointer">
+      </div>
+    </div>
+
+    <!-- Calendar -->
+    <div style="max-width: 800px; margin: 40px auto">
+      <full-calendar *ngIf="selectedCountry" [options]="calendarOptions"></full-calendar>
+    </div>
+
+  </main>
+</body>
